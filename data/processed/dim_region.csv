@@ -1,0 +1,18 @@
+region_key,region_name,map_code,scope
+0,New Zealand,NZ,National
+1,Northland,01,Region
+2,Auckland,02,Region
+3,Waikato,03,Region
+4,Bay of Plenty,04,Region
+5,Gisborne,05,Region
+6,Hawke's Bay,06,Region
+7,Taranaki,07,Region
+8,Manawatū–Whanganui,08,Region
+9,Wellington,09,Region
+12,West Coast,12,Region
+13,Canterbury,13,Region
+14,Otago,14,Region
+15,Southland,15,Region
+16,Tasman,16,Region
+17,Nelson,17,Region
+18,Marlborough,18,Region

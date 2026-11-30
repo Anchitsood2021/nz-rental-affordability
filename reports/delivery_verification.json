@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "workbook_cells_compared": 988,
+  "sheets": {
+    "How_To_Use": 8,
+    "Questions": 66,
+    "Live_Coding": 12,
+    "Case_Scenarios": 6,
+    "STAR_Stories": 3,
+    "Sources": 10
+  },
+  "pdf_pages": 36,
+  "brief_pages": 1,
+  "pdf_all_question_answers_and_exercises": "PASS",
+  "executed_exercises": {
+    "L01": [
+      [
+        619,
+        640,
+        4653
+      ]
+    ],
+    "L02": [
+      [
+        -0.0032206119162641045
+      ]
+    ],
+    "L03": [
+      [
+        "R005"
+      ],
+      [
+        "R009"
+      ]
+    ],
+    "L04": [
+      [
+        0
+      ]
+    ],
+    "L05": "[nan, nan, 1200.0, 0.0]",
+    "L06": "27.0",
+    "L07": "-3.89",
+    "L08": "92 -2.56 0.125"
+  },
+  "dax_exercises": "USER-VERIFIED - PENDING",
+  "native_sql_exercises": "PASS - all four T-SQL study solutions executed natively",
+  "notebook_clean_scope": "PASS",
+  "repeatability": "PASS - 16 processed CSV hashes unchanged after full rerun"
+}

@@ -1,0 +1,535 @@
+[
+  {
+    "page": "Rental overview",
+    "visual": "Overview_Card0",
+    "position": {
+      "x": 15,
+      "y": 15,
+      "z": 0,
+      "width": 240,
+      "height": 105,
+      "tabOrder": 0
+    },
+    "type": "card"
+  },
+  {
+    "page": "Rental overview",
+    "visual": "Overview_Card1",
+    "position": {
+      "x": 265,
+      "y": 15,
+      "z": 1,
+      "width": 240,
+      "height": 105,
+      "tabOrder": 1
+    },
+    "type": "card"
+  },
+  {
+    "page": "Rental overview",
+    "visual": "Overview_Card2",
+    "position": {
+      "x": 515,
+      "y": 15,
+      "z": 2,
+      "width": 240,
+      "height": 105,
+      "tabOrder": 2
+    },
+    "type": "card"
+  },
+  {
+    "page": "Rental overview",
+    "visual": "Overview_Card3",
+    "position": {
+      "x": 765,
+      "y": 15,
+      "z": 3,
+      "width": 240,
+      "height": 105,
+      "tabOrder": 3
+    },
+    "type": "card"
+  },
+  {
+    "page": "Rental overview",
+    "visual": "Overview_Region",
+    "position": {
+      "x": 1020,
+      "y": 15,
+      "z": 4,
+      "width": 245,
+      "height": 105,
+      "tabOrder": 4
+    },
+    "type": "slicer"
+  },
+  {
+    "page": "Rental overview",
+    "visual": "Overview_Date",
+    "position": {
+      "x": 15,
+      "y": 130,
+      "z": 5,
+      "width": 485,
+      "height": 80,
+      "tabOrder": 5
+    },
+    "type": "slicer"
+  },
+  {
+    "page": "Rental overview",
+    "visual": "Overview_Trend",
+    "position": {
+      "x": 15,
+      "y": 225,
+      "z": 6,
+      "width": 780,
+      "height": 270,
+      "tabOrder": 6
+    },
+    "type": "lineChart"
+  },
+  {
+    "page": "Rental overview",
+    "visual": "Overview_Metric",
+    "position": {
+      "x": 520,
+      "y": 130,
+      "z": 9,
+      "width": 475,
+      "height": 80,
+      "tabOrder": 9
+    },
+    "type": "slicer"
+  },
+  {
+    "page": "Rental overview",
+    "visual": "Overview_Map",
+    "position": {
+      "x": 815,
+      "y": 225,
+      "z": 7,
+      "width": 450,
+      "height": 475,
+      "tabOrder": 7
+    },
+    "type": "shapeMap"
+  },
+  {
+    "page": "Rental overview",
+    "visual": "Overview_Table",
+    "position": {
+      "x": 15,
+      "y": 510,
+      "z": 8,
+      "width": 780,
+      "height": 190,
+      "tabOrder": 8
+    },
+    "type": "tableEx"
+  },
+  {
+    "page": "Auckland focus",
+    "visual": "Auckland_Card0",
+    "position": {
+      "x": 15,
+      "y": 15,
+      "z": 0,
+      "width": 240,
+      "height": 105,
+      "tabOrder": 0
+    },
+    "type": "card"
+  },
+  {
+    "page": "Auckland focus",
+    "visual": "Auckland_Card1",
+    "position": {
+      "x": 265,
+      "y": 15,
+      "z": 1,
+      "width": 240,
+      "height": 105,
+      "tabOrder": 1
+    },
+    "type": "card"
+  },
+  {
+    "page": "Auckland focus",
+    "visual": "Auckland_Card2",
+    "position": {
+      "x": 515,
+      "y": 15,
+      "z": 2,
+      "width": 240,
+      "height": 105,
+      "tabOrder": 2
+    },
+    "type": "card"
+  },
+  {
+    "page": "Auckland focus",
+    "visual": "Auckland_Card3",
+    "position": {
+      "x": 765,
+      "y": 15,
+      "z": 3,
+      "width": 240,
+      "height": 105,
+      "tabOrder": 3
+    },
+    "type": "card"
+  },
+  {
+    "page": "Auckland focus",
+    "visual": "Auckland_Region",
+    "position": {
+      "x": 1020,
+      "y": 15,
+      "z": 4,
+      "width": 245,
+      "height": 105,
+      "tabOrder": 4
+    },
+    "type": "slicer"
+  },
+  {
+    "page": "Auckland focus",
+    "visual": "Auckland_Date",
+    "position": {
+      "x": 15,
+      "y": 130,
+      "z": 5,
+      "width": 485,
+      "height": 80,
+      "tabOrder": 5
+    },
+    "type": "slicer"
+  },
+  {
+    "page": "Auckland focus",
+    "visual": "Auckland_Trend",
+    "position": {
+      "x": 15,
+      "y": 225,
+      "z": 6,
+      "width": 780,
+      "height": 270,
+      "tabOrder": 6
+    },
+    "type": "lineChart"
+  },
+  {
+    "page": "Auckland focus",
+    "visual": "Auckland_Metric",
+    "position": {
+      "x": 520,
+      "y": 130,
+      "z": 9,
+      "width": 475,
+      "height": 80,
+      "tabOrder": 9
+    },
+    "type": "slicer"
+  },
+  {
+    "page": "Auckland focus",
+    "visual": "Auckland_Metrics",
+    "position": {
+      "x": 815,
+      "y": 225,
+      "z": 7,
+      "width": 450,
+      "height": 475,
+      "tabOrder": 7
+    },
+    "type": "tableEx"
+  },
+  {
+    "page": "Auckland focus",
+    "visual": "Auckland_Table",
+    "position": {
+      "x": 15,
+      "y": 510,
+      "z": 8,
+      "width": 780,
+      "height": 190,
+      "tabOrder": 8
+    },
+    "type": "tableEx"
+  },
+  {
+    "page": "Affordability | 2024",
+    "visual": "Affordability_Card0",
+    "position": {
+      "x": 15,
+      "y": 15,
+      "z": 0,
+      "width": 305,
+      "height": 110,
+      "tabOrder": 0
+    },
+    "type": "card"
+  },
+  {
+    "page": "Affordability | 2024",
+    "visual": "Affordability_Card1",
+    "position": {
+      "x": 330,
+      "y": 15,
+      "z": 1,
+      "width": 305,
+      "height": 110,
+      "tabOrder": 1
+    },
+    "type": "card"
+  },
+  {
+    "page": "Affordability | 2024",
+    "visual": "Affordability_Card2",
+    "position": {
+      "x": 645,
+      "y": 15,
+      "z": 2,
+      "width": 305,
+      "height": 110,
+      "tabOrder": 2
+    },
+    "type": "card"
+  },
+  {
+    "page": "Affordability | 2024",
+    "visual": "Affordability_Card3",
+    "position": {
+      "x": 960,
+      "y": 15,
+      "z": 3,
+      "width": 305,
+      "height": 110,
+      "tabOrder": 3
+    },
+    "type": "card"
+  },
+  {
+    "page": "Affordability | 2024",
+    "visual": "Affordability_Geo",
+    "position": {
+      "x": 15,
+      "y": 140,
+      "z": 4,
+      "width": 600,
+      "height": 100,
+      "tabOrder": 4
+    },
+    "type": "slicer"
+  },
+  {
+    "page": "Affordability | 2024",
+    "visual": "Affordability_Table",
+    "position": {
+      "x": 15,
+      "y": 255,
+      "z": 5,
+      "width": 1250,
+      "height": 440,
+      "tabOrder": 5
+    },
+    "type": "tableEx"
+  },
+  {
+    "page": "National dwelling mix",
+    "visual": "Dwellings_Cell",
+    "position": {
+      "x": 15,
+      "y": 15,
+      "z": 0,
+      "width": 600,
+      "height": 180,
+      "tabOrder": 0
+    },
+    "type": "slicer"
+  },
+  {
+    "page": "National dwelling mix",
+    "visual": "Dwellings_Rent",
+    "position": {
+      "x": 640,
+      "y": 15,
+      "z": 1,
+      "width": 625,
+      "height": 180,
+      "tabOrder": 1
+    },
+    "type": "card"
+  },
+  {
+    "page": "National dwelling mix",
+    "visual": "Dwellings_Trend",
+    "position": {
+      "x": 15,
+      "y": 215,
+      "z": 2,
+      "width": 1250,
+      "height": 480,
+      "tabOrder": 2
+    },
+    "type": "lineChart"
+  },
+  {
+    "page": "Region detail",
+    "visual": "RegionDetail_Card0",
+    "position": {
+      "x": 15,
+      "y": 15,
+      "z": 0,
+      "width": 240,
+      "height": 105,
+      "tabOrder": 0
+    },
+    "type": "card"
+  },
+  {
+    "page": "Region detail",
+    "visual": "RegionDetail_Card1",
+    "position": {
+      "x": 265,
+      "y": 15,
+      "z": 1,
+      "width": 240,
+      "height": 105,
+      "tabOrder": 1
+    },
+    "type": "card"
+  },
+  {
+    "page": "Region detail",
+    "visual": "RegionDetail_Card2",
+    "position": {
+      "x": 515,
+      "y": 15,
+      "z": 2,
+      "width": 240,
+      "height": 105,
+      "tabOrder": 2
+    },
+    "type": "card"
+  },
+  {
+    "page": "Region detail",
+    "visual": "RegionDetail_Card3",
+    "position": {
+      "x": 765,
+      "y": 15,
+      "z": 3,
+      "width": 240,
+      "height": 105,
+      "tabOrder": 3
+    },
+    "type": "card"
+  },
+  {
+    "page": "Region detail",
+    "visual": "RegionDetail_Region",
+    "position": {
+      "x": 1020,
+      "y": 15,
+      "z": 4,
+      "width": 245,
+      "height": 105,
+      "tabOrder": 4
+    },
+    "type": "slicer"
+  },
+  {
+    "page": "Region detail",
+    "visual": "RegionDetail_Date",
+    "position": {
+      "x": 15,
+      "y": 130,
+      "z": 5,
+      "width": 485,
+      "height": 80,
+      "tabOrder": 5
+    },
+    "type": "slicer"
+  },
+  {
+    "page": "Region detail",
+    "visual": "RegionDetail_Trend",
+    "position": {
+      "x": 15,
+      "y": 225,
+      "z": 6,
+      "width": 780,
+      "height": 270,
+      "tabOrder": 6
+    },
+    "type": "lineChart"
+  },
+  {
+    "page": "Region detail",
+    "visual": "RegionDetail_Metric",
+    "position": {
+      "x": 520,
+      "y": 130,
+      "z": 9,
+      "width": 475,
+      "height": 80,
+      "tabOrder": 9
+    },
+    "type": "slicer"
+  },
+  {
+    "page": "Region detail",
+    "visual": "RegionDetail_Metrics",
+    "position": {
+      "x": 815,
+      "y": 225,
+      "z": 7,
+      "width": 450,
+      "height": 475,
+      "tabOrder": 7
+    },
+    "type": "tableEx"
+  },
+  {
+    "page": "Region detail",
+    "visual": "RegionDetail_Table",
+    "position": {
+      "x": 15,
+      "y": 510,
+      "z": 8,
+      "width": 780,
+      "height": 190,
+      "tabOrder": 8
+    },
+    "type": "tableEx"
+  },
+  {
+    "page": "Rent context",
+    "visual": "Tooltip_Rent",
+    "position": {
+      "x": 10,
+      "y": 10,
+      "z": 0,
+      "width": 380,
+      "height": 110,
+      "tabOrder": 0
+    },
+    "type": "card"
+  },
+  {
+    "page": "Rent context",
+    "visual": "Tooltip_Bonds",
+    "position": {
+      "x": 10,
+      "y": 135,
+      "z": 1,
+      "width": 380,
+      "height": 110,
+      "tabOrder": 1
+    },
+    "type": "card"
+  }
+]

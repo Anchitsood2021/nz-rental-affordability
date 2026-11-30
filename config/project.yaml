@@ -1,0 +1,9 @@
+project: NZ Rental Market and Housing Affordability Insights
+baseline_date_nz: '2026-11-30'
+start_month: '2019-01-01'
+end_month: '2026-09-01'
+income_end_year: 2024
+cpi_series: CPIQ.SE9A
+random_seed: 20261130
+sqlserver: '.\SQLEXPRESS'
+sqlserver_database: NZRentalPortfolioP2

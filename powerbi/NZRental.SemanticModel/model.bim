@@ -1,0 +1,1190 @@
+{
+  "name": "NZRental",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-NZ",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "tables": [
+      {
+        "name": "DimMonth",
+        "columns": [
+          {
+            "name": "month_key",
+            "dataType": "int64",
+            "sourceColumn": "month_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "sourceColumn": "date",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "year_month",
+            "dataType": "string",
+            "sourceColumn": "year_month",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_number",
+            "dataType": "int64",
+            "sourceColumn": "month_number",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quarter",
+            "dataType": "int64",
+            "sourceColumn": "quarter",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "quarter_key",
+            "dataType": "int64",
+            "sourceColumn": "quarter_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "nz_fiscal_year_end",
+            "dataType": "int64",
+            "sourceColumn": "nz_fiscal_year_end",
+            "summarizeBy": "none"
+          }
+        ],
+        "isHidden": false,
+        "partitions": [
+          {
+            "name": "DimMonth",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Csv = () => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/dim_month.csv\"), [Delimiter=\",\", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),\n    Source = if DataBackend = \"SQLServer\" then Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"dim_month\"]}[Data] else Csv(),\n    Nulls = Table.ReplaceValue(Source, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Source)),\n    Typed = Table.TransformColumnTypes(Nulls, {{\"month_key\", Int64.Type}, {\"date\", type date}, {\"year_month\", type text}, {\"year\", Int64.Type}, {\"month_number\", Int64.Type}, {\"quarter\", Int64.Type}, {\"quarter_key\", Int64.Type}, {\"nz_fiscal_year_end\", Int64.Type}}, \"en-NZ\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimRegion",
+        "columns": [
+          {
+            "name": "region_key",
+            "dataType": "int64",
+            "sourceColumn": "region_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "region_name",
+            "dataType": "string",
+            "sourceColumn": "region_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "map_code",
+            "dataType": "string",
+            "sourceColumn": "map_code",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "scope",
+            "dataType": "string",
+            "sourceColumn": "scope",
+            "summarizeBy": "none"
+          }
+        ],
+        "isHidden": false,
+        "partitions": [
+          {
+            "name": "DimRegion",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Csv = () => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/dim_region.csv\"), [Delimiter=\",\", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),\n    Source = if DataBackend = \"SQLServer\" then Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"dim_region\"]}[Data] else Csv(),\n    Nulls = Table.ReplaceValue(Source, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Source)),\n    Typed = Table.TransformColumnTypes(Nulls, {{\"region_key\", Int64.Type}, {\"region_name\", type text}, {\"map_code\", type text}, {\"scope\", type text}}, \"en-NZ\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactRent",
+        "columns": [
+          {
+            "name": "month_key",
+            "dataType": "int64",
+            "sourceColumn": "month_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "region_key",
+            "dataType": "int64",
+            "sourceColumn": "region_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "lodged_bonds",
+            "dataType": "int64",
+            "sourceColumn": "lodged_bonds",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "active_bonds",
+            "dataType": "int64",
+            "sourceColumn": "active_bonds",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "closed_bonds",
+            "dataType": "int64",
+            "sourceColumn": "closed_bonds",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "median_rent",
+            "dataType": "int64",
+            "sourceColumn": "median_rent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "geometric_rent",
+            "dataType": "int64",
+            "sourceColumn": "geometric_rent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "upper_quartile",
+            "dataType": "int64",
+            "sourceColumn": "upper_quartile",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lower_quartile",
+            "dataType": "int64",
+            "sourceColumn": "lower_quartile",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "log_std_dev",
+            "dataType": "double",
+            "sourceColumn": "log_std_dev",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prior_year_rent",
+            "dataType": "double",
+            "sourceColumn": "prior_year_rent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rent_yoy",
+            "dataType": "double",
+            "sourceColumn": "rent_yoy",
+            "summarizeBy": "none"
+          }
+        ],
+        "isHidden": false,
+        "partitions": [
+          {
+            "name": "FactRent",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Csv = () => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/fact_rent.csv\"), [Delimiter=\",\", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),\n    Source = if DataBackend = \"SQLServer\" then Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"fact_rent\"]}[Data] else Csv(),\n    Nulls = Table.ReplaceValue(Source, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Source)),\n    Typed = Table.TransformColumnTypes(Nulls, {{\"month_key\", Int64.Type}, {\"region_key\", Int64.Type}, {\"lodged_bonds\", Int64.Type}, {\"active_bonds\", Int64.Type}, {\"closed_bonds\", Int64.Type}, {\"median_rent\", Int64.Type}, {\"geometric_rent\", Int64.Type}, {\"upper_quartile\", Int64.Type}, {\"lower_quartile\", Int64.Type}, {\"log_std_dev\", type number}, {\"prior_year_rent\", type number}, {\"rent_yoy\", type number}}, \"en-NZ\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimTa",
+        "columns": [
+          {
+            "name": "ta_key",
+            "dataType": "int64",
+            "sourceColumn": "ta_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ta_name",
+            "dataType": "string",
+            "sourceColumn": "ta_name",
+            "summarizeBy": "none"
+          }
+        ],
+        "isHidden": false,
+        "partitions": [
+          {
+            "name": "DimTa",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Csv = () => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/dim_ta.csv\"), [Delimiter=\",\", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),\n    Source = if DataBackend = \"SQLServer\" then Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"dim_ta\"]}[Data] else Csv(),\n    Nulls = Table.ReplaceValue(Source, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Source)),\n    Typed = Table.TransformColumnTypes(Nulls, {{\"ta_key\", Int64.Type}, {\"ta_name\", type text}}, \"en-NZ\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactTa",
+        "columns": [
+          {
+            "name": "month_key",
+            "dataType": "int64",
+            "sourceColumn": "month_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ta_key",
+            "dataType": "int64",
+            "sourceColumn": "ta_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "lodged_bonds",
+            "dataType": "int64",
+            "sourceColumn": "lodged_bonds",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "active_bonds",
+            "dataType": "int64",
+            "sourceColumn": "active_bonds",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "closed_bonds",
+            "dataType": "int64",
+            "sourceColumn": "closed_bonds",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "median_rent",
+            "dataType": "int64",
+            "sourceColumn": "median_rent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "geometric_rent",
+            "dataType": "int64",
+            "sourceColumn": "geometric_rent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "upper_quartile",
+            "dataType": "int64",
+            "sourceColumn": "upper_quartile",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lower_quartile",
+            "dataType": "int64",
+            "sourceColumn": "lower_quartile",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "log_std_dev",
+            "dataType": "double",
+            "sourceColumn": "log_std_dev",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prior_year_rent",
+            "dataType": "double",
+            "sourceColumn": "prior_year_rent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "rent_yoy",
+            "dataType": "double",
+            "sourceColumn": "rent_yoy",
+            "summarizeBy": "none"
+          }
+        ],
+        "isHidden": false,
+        "partitions": [
+          {
+            "name": "FactTa",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Csv = () => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/fact_ta.csv\"), [Delimiter=\",\", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),\n    Source = if DataBackend = \"SQLServer\" then Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"fact_ta\"]}[Data] else Csv(),\n    Nulls = Table.ReplaceValue(Source, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Source)),\n    Typed = Table.TransformColumnTypes(Nulls, {{\"month_key\", Int64.Type}, {\"ta_key\", Int64.Type}, {\"lodged_bonds\", Int64.Type}, {\"active_bonds\", Int64.Type}, {\"closed_bonds\", Int64.Type}, {\"median_rent\", Int64.Type}, {\"geometric_rent\", Int64.Type}, {\"upper_quartile\", Int64.Type}, {\"lower_quartile\", Int64.Type}, {\"log_std_dev\", type number}, {\"prior_year_rent\", type number}, {\"rent_yoy\", type number}}, \"en-NZ\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimQuarter",
+        "columns": [
+          {
+            "name": "quarter_key",
+            "dataType": "int64",
+            "sourceColumn": "quarter_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "cpi_index",
+            "dataType": "double",
+            "sourceColumn": "cpi_index",
+            "summarizeBy": "none"
+          }
+        ],
+        "isHidden": false,
+        "partitions": [
+          {
+            "name": "DimQuarter",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Csv = () => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/dim_quarter.csv\"), [Delimiter=\",\", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),\n    Source = if DataBackend = \"SQLServer\" then Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"dim_quarter\"]}[Data] else Csv(),\n    Nulls = Table.ReplaceValue(Source, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Source)),\n    Typed = Table.TransformColumnTypes(Nulls, {{\"quarter_key\", Int64.Type}, {\"cpi_index\", type number}}, \"en-NZ\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactRealRent",
+        "columns": [
+          {
+            "name": "month_key",
+            "dataType": "int64",
+            "sourceColumn": "month_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "region_key",
+            "dataType": "int64",
+            "sourceColumn": "region_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "quarter_key",
+            "dataType": "int64",
+            "sourceColumn": "quarter_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "real_rent_sep2026",
+            "dataType": "double",
+            "sourceColumn": "real_rent_sep2026",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "real_rent_yoy",
+            "dataType": "double",
+            "sourceColumn": "real_rent_yoy",
+            "summarizeBy": "none"
+          }
+        ],
+        "isHidden": false,
+        "partitions": [
+          {
+            "name": "FactRealRent",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Csv = () => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/fact_real_rent.csv\"), [Delimiter=\",\", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),\n    Source = if DataBackend = \"SQLServer\" then Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"fact_real_rent\"]}[Data] else Csv(),\n    Nulls = Table.ReplaceValue(Source, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Source)),\n    Typed = Table.TransformColumnTypes(Nulls, {{\"month_key\", Int64.Type}, {\"region_key\", Int64.Type}, {\"quarter_key\", Int64.Type}, {\"real_rent_sep2026\", type number}, {\"real_rent_yoy\", type number}}, \"en-NZ\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimDwelling",
+        "columns": [
+          {
+            "name": "cell_key",
+            "dataType": "string",
+            "sourceColumn": "cell_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "dwelling_type",
+            "dataType": "string",
+            "sourceColumn": "dwelling_type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "bedrooms",
+            "dataType": "string",
+            "sourceColumn": "bedrooms",
+            "summarizeBy": "none"
+          }
+        ],
+        "isHidden": false,
+        "partitions": [
+          {
+            "name": "DimDwelling",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Csv = () => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/dim_dwelling.csv\"), [Delimiter=\",\", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),\n    Source = if DataBackend = \"SQLServer\" then Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"dim_dwelling\"]}[Data] else Csv(),\n    Nulls = Table.ReplaceValue(Source, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Source)),\n    Typed = Table.TransformColumnTypes(Nulls, {{\"cell_key\", type text}, {\"dwelling_type\", type text}, {\"bedrooms\", type text}}, \"en-NZ\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactDwelling",
+        "columns": [
+          {
+            "name": "month_key",
+            "dataType": "int64",
+            "sourceColumn": "month_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "cell_key",
+            "dataType": "string",
+            "sourceColumn": "cell_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "lodged_bonds",
+            "dataType": "int64",
+            "sourceColumn": "lodged_bonds",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "active_bonds",
+            "dataType": "int64",
+            "sourceColumn": "active_bonds",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "closed_bonds",
+            "dataType": "int64",
+            "sourceColumn": "closed_bonds",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "median_rent",
+            "dataType": "double",
+            "sourceColumn": "median_rent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "geometric_rent",
+            "dataType": "double",
+            "sourceColumn": "geometric_rent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "upper_quartile",
+            "dataType": "double",
+            "sourceColumn": "upper_quartile",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "lower_quartile",
+            "dataType": "double",
+            "sourceColumn": "lower_quartile",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "log_std_dev",
+            "dataType": "double",
+            "sourceColumn": "log_std_dev",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "suppressed_rent",
+            "dataType": "int64",
+            "sourceColumn": "suppressed_rent",
+            "summarizeBy": "none"
+          }
+        ],
+        "isHidden": false,
+        "partitions": [
+          {
+            "name": "FactDwelling",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Csv = () => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/fact_dwelling.csv\"), [Delimiter=\",\", Columns=11, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),\n    Source = if DataBackend = \"SQLServer\" then Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"fact_dwelling\"]}[Data] else Csv(),\n    Nulls = Table.ReplaceValue(Source, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Source)),\n    Typed = Table.TransformColumnTypes(Nulls, {{\"month_key\", Int64.Type}, {\"cell_key\", type text}, {\"lodged_bonds\", Int64.Type}, {\"active_bonds\", Int64.Type}, {\"closed_bonds\", Int64.Type}, {\"median_rent\", type number}, {\"geometric_rent\", type number}, {\"upper_quartile\", type number}, {\"lower_quartile\", type number}, {\"log_std_dev\", type number}, {\"suppressed_rent\", Int64.Type}}, \"en-NZ\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimIncomeGeo",
+        "columns": [
+          {
+            "name": "income_geo",
+            "dataType": "string",
+            "sourceColumn": "income_geo",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "income_geo_name",
+            "dataType": "string",
+            "sourceColumn": "income_geo_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "matched_region_key",
+            "dataType": "double",
+            "sourceColumn": "matched_region_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "isHidden": false,
+        "partitions": [
+          {
+            "name": "DimIncomeGeo",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Csv = () => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/dim_income_geo.csv\"), [Delimiter=\",\", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),\n    Source = if DataBackend = \"SQLServer\" then Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"dim_income_geo\"]}[Data] else Csv(),\n    Nulls = Table.ReplaceValue(Source, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Source)),\n    Typed = Table.TransformColumnTypes(Nulls, {{\"income_geo\", type text}, {\"income_geo_name\", type text}, {\"matched_region_key\", type number}}, \"en-NZ\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactIncome",
+        "columns": [
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "income_geo",
+            "dataType": "string",
+            "sourceColumn": "income_geo",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "median_gross_income",
+            "dataType": "double",
+            "sourceColumn": "median_gross_income",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_lower_bound",
+            "dataType": "double",
+            "sourceColumn": "source_lower_bound",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_upper_bound",
+            "dataType": "double",
+            "sourceColumn": "source_upper_bound",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          }
+        ],
+        "isHidden": false,
+        "partitions": [
+          {
+            "name": "FactIncome",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Csv = () => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/fact_income.csv\"), [Delimiter=\",\", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),\n    Source = if DataBackend = \"SQLServer\" then Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"fact_income\"]}[Data] else Csv(),\n    Nulls = Table.ReplaceValue(Source, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Source)),\n    Typed = Table.TransformColumnTypes(Nulls, {{\"year\", Int64.Type}, {\"income_geo\", type text}, {\"median_gross_income\", type number}, {\"source_lower_bound\", type number}, {\"source_upper_bound\", type number}, {\"status\", type text}}, \"en-NZ\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactAffordability",
+        "columns": [
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "income_geo",
+            "dataType": "string",
+            "sourceColumn": "income_geo",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "geometric_rent",
+            "dataType": "double",
+            "sourceColumn": "geometric_rent",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "median_gross_income",
+            "dataType": "double",
+            "sourceColumn": "median_gross_income",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "indicative_ratio",
+            "dataType": "double",
+            "sourceColumn": "indicative_ratio",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "unmatched_group",
+            "dataType": "int64",
+            "sourceColumn": "unmatched_group",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none"
+          }
+        ],
+        "isHidden": false,
+        "partitions": [
+          {
+            "name": "FactAffordability",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Csv = () => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/fact_affordability.csv\"), [Delimiter=\",\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),\n    Source = if DataBackend = \"SQLServer\" then Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"fact_affordability\"]}[Data] else Csv(),\n    Nulls = Table.ReplaceValue(Source, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Source)),\n    Typed = Table.TransformColumnTypes(Nulls, {{\"year\", Int64.Type}, {\"income_geo\", type text}, {\"geometric_rent\", type number}, {\"median_gross_income\", type number}, {\"indicative_ratio\", type number}, {\"unmatched_group\", Int64.Type}, {\"status\", type text}}, \"en-NZ\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactHousingCost",
+        "columns": [
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "income_geo",
+            "dataType": "string",
+            "sourceColumn": "income_geo",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "housing_cost_ratio",
+            "dataType": "double",
+            "sourceColumn": "housing_cost_ratio",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "source_flag",
+            "dataType": "string",
+            "sourceColumn": "source_flag",
+            "summarizeBy": "none"
+          }
+        ],
+        "isHidden": false,
+        "partitions": [
+          {
+            "name": "FactHousingCost",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Csv = () => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/fact_housing_cost.csv\"), [Delimiter=\",\", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),\n    Source = if DataBackend = \"SQLServer\" then Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"fact_housing_cost\"]}[Data] else Csv(),\n    Nulls = Table.ReplaceValue(Source, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Source)),\n    Typed = Table.TransformColumnTypes(Nulls, {{\"year\", Int64.Type}, {\"income_geo\", type text}, {\"housing_cost_ratio\", type number}, {\"source_flag\", type text}}, \"en-NZ\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "FactBurden",
+        "columns": [
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nonowner_ge30_share",
+            "dataType": "double",
+            "sourceColumn": "nonowner_ge30_share",
+            "summarizeBy": "none"
+          }
+        ],
+        "isHidden": false,
+        "partitions": [
+          {
+            "name": "FactBurden",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Csv = () => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/fact_burden.csv\"), [Delimiter=\",\", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),\n    Source = if DataBackend = \"SQLServer\" then Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"fact_burden\"]}[Data] else Csv(),\n    Nulls = Table.ReplaceValue(Source, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Source)),\n    Typed = Table.TransformColumnTypes(Nulls, {{\"year\", Int64.Type}, {\"nonowner_ge30_share\", type number}}, \"en-NZ\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DimYear",
+        "columns": [
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none"
+          }
+        ],
+        "isHidden": false,
+        "partitions": [
+          {
+            "name": "DimYear",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Csv = () => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/dim_year.csv\"), [Delimiter=\",\", Columns=1, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),\n    Source = if DataBackend = \"SQLServer\" then Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"dim_year\"]}[Data] else Csv(),\n    Nulls = Table.ReplaceValue(Source, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Source)),\n    Typed = Table.TransformColumnTypes(Nulls, {{\"year\", Int64.Type}}, \"en-NZ\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "SecurityUserRegion",
+        "columns": [
+          {
+            "name": "user_upn",
+            "dataType": "string",
+            "sourceColumn": "user_upn",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "region_key",
+            "dataType": "int64",
+            "sourceColumn": "region_key",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "isHidden": true,
+        "partitions": [
+          {
+            "name": "SecurityUserRegion",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "let\n    Csv = () => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & \"/security_user_region.csv\"), [Delimiter=\",\", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]), [PromoteAllScalars=true]),\n    Source = if DataBackend = \"SQLServer\" then Sql.Database(SqlServer, SqlDatabase){[Schema=\"dbo\", Item=\"security_user_region\"]}[Data] else Csv(),\n    Nulls = Table.ReplaceValue(Source, \"\", null, Replacer.ReplaceValue, Table.ColumnNames(Source)),\n    Typed = Table.TransformColumnTypes(Nulls, {{\"user_upn\", type text}, {\"region_key\", Int64.Type}}, \"en-NZ\")\nin\n    Typed"
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "columns": [
+          {
+            "name": "anchor",
+            "dataType": "int64",
+            "sourceColumn": "anchor",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table[anchor=Int64.Type],{{0}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Weekly Rent",
+            "expression": "VAR r = IF(HASONEVALUE(DimRegion[region_key]), SELECTEDVALUE(DimRegion[region_key]), IF(NOT ISFILTERED(DimRegion), 0, BLANK()))\nVAR m = MAX(FactRent[month_key])\nRETURN IF(NOT ISBLANK(r), CALCULATE(SELECTEDVALUE(FactRent[geometric_rent]), KEEPFILTERS(DimRegion[region_key] = r), DimMonth[month_key] = m))",
+            "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+            "description": "Published geometric-mean new-tenancy rent at latest selected month. No geography filter defaults to NZ; multiple selected regions return blank."
+          },
+          {
+            "name": "Median Weekly Rent",
+            "expression": "VAR r = IF(HASONEVALUE(DimRegion[region_key]), SELECTEDVALUE(DimRegion[region_key]), IF(NOT ISFILTERED(DimRegion), 0, BLANK()))\nVAR m = MAX(FactRent[month_key])\nRETURN IF(NOT ISBLANK(r), CALCULATE(SELECTEDVALUE(FactRent[median_rent]), KEEPFILTERS(DimRegion[region_key] = r), DimMonth[month_key] = m))",
+            "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+            "description": "Published median for one location and latest selected month; never summed or pooled."
+          },
+          {
+            "name": "Rent YoY",
+            "expression": "VAR r = IF(HASONEVALUE(DimRegion[region_key]), SELECTEDVALUE(DimRegion[region_key]), IF(NOT ISFILTERED(DimRegion), 0, BLANK()))\nVAR m = MAX(FactRent[month_key])\nRETURN IF(NOT ISBLANK(r), CALCULATE(SELECTEDVALUE(FactRent[rent_yoy]), KEEPFILTERS(DimRegion[region_key] = r), DimMonth[month_key] = m))",
+            "formatString": "0.00%",
+            "description": "Same calendar month versus previous year, geometric mean. First analysis year is blank."
+          },
+          {
+            "name": "Lodged Bonds",
+            "expression": "VAR r = IF(HASONEVALUE(DimRegion[region_key]), SELECTEDVALUE(DimRegion[region_key]), IF(NOT ISFILTERED(DimRegion), 0, BLANK()))\nVAR m = MAX(FactRent[month_key])\nRETURN IF(NOT ISBLANK(r), CALCULATE(SELECTEDVALUE(FactRent[lodged_bonds]), KEEPFILTERS(DimRegion[region_key] = r), DimMonth[month_key] = m))",
+            "formatString": "#,0",
+            "description": "Published base-three-rounded new bonds for the latest selected month and one geography."
+          },
+          {
+            "name": "Active Bonds",
+            "expression": "VAR r = IF(HASONEVALUE(DimRegion[region_key]), SELECTEDVALUE(DimRegion[region_key]), IF(NOT ISFILTERED(DimRegion), 0, BLANK()))\nVAR m = MAX(FactRent[month_key])\nRETURN IF(NOT ISBLANK(r), CALCULATE(SELECTEDVALUE(FactRent[active_bonds]), KEEPFILTERS(DimRegion[region_key] = r), DimMonth[month_key] = m))",
+            "formatString": "#,0",
+            "description": "Published stock at latest selected month; do not sum monthly stocks."
+          },
+          {
+            "name": "Real Weekly Rent",
+            "expression": "VAR r = IF(HASONEVALUE(DimRegion[region_key]), SELECTEDVALUE(DimRegion[region_key]), IF(NOT ISFILTERED(DimRegion), 0, BLANK()))\nVAR m = MAX(FactRealRent[month_key])\nRETURN IF(NOT ISBLANK(r), CALCULATE(SELECTEDVALUE(FactRealRent[real_rent_sep2026]), KEEPFILTERS(DimRegion[region_key] = r), DimMonth[month_key] = m))",
+            "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+            "description": "Quarter-end published rent in September 2026 NZD using national all-groups CPI."
+          },
+          {
+            "name": "Real Rent YoY",
+            "expression": "VAR r = IF(HASONEVALUE(DimRegion[region_key]), SELECTEDVALUE(DimRegion[region_key]), IF(NOT ISFILTERED(DimRegion), 0, BLANK()))\nVAR m = MAX(FactRealRent[month_key])\nRETURN IF(NOT ISBLANK(r), CALCULATE(SELECTEDVALUE(FactRealRent[real_rent_yoy]), KEEPFILTERS(DimRegion[region_key] = r), DimMonth[month_key] = m))",
+            "formatString": "0.00%",
+            "description": "Quarter-end nominal rent growth divided by CPI growth, minus one."
+          },
+          {
+            "name": "Data Period",
+            "expression": "FORMAT(MAX(FactRent[month_key]) / 100, \"0.00\")",
+            "formatString": "",
+            "description": "Numeric year.month label; the report titles also identify the November 2026 source vintage."
+          },
+          {
+            "name": "TA Weekly Rent",
+            "expression": "VAR m = MAX(FactTa[month_key]) RETURN IF(HASONEVALUE(DimTa[ta_key]), CALCULATE(SELECTEDVALUE(FactTa[geometric_rent]), DimMonth[month_key]=m))",
+            "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+            "description": "One territorial authority at latest selected month. TA boundaries are not mapped to regions."
+          },
+          {
+            "name": "Dwelling Weekly Rent",
+            "expression": "VAR m=MAX(FactDwelling[month_key]) RETURN IF(HASONEVALUE(DimDwelling[cell_key]), CALCULATE(SELECTEDVALUE(FactDwelling[geometric_rent]),DimMonth[month_key]=m))",
+            "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+            "description": "One published NATIONAL dwelling/bedroom cell at latest quarter end. ALL margins are distinct cells."
+          },
+          {
+            "name": "Indicative Rent Income Ratio",
+            "expression": "VAR g=IF(HASONEVALUE(DimIncomeGeo[income_geo]),SELECTEDVALUE(DimIncomeGeo[income_geo]),IF(NOT ISFILTERED(DimIncomeGeo),\"R013\"))\nVAR y=CALCULATE(MAX(FactAffordability[year]),KEEPFILTERS(DimYear[year]<=2024))\nRETURN IF(NOT ISBLANK(g),CALCULATE(SELECTEDVALUE(FactAffordability[indicative_ratio]),KEEPFILTERS(DimIncomeGeo[income_geo]=g),DimYear[year]=y,KEEPFILTERS(DimYear[year]<=2024)))",
+            "formatString": "0.00%",
+            "description": "52 times June rent divided by median annual gross household income. Main result excludes 2025 and leaves grouped geographies unmatched."
+          },
+          {
+            "name": "Median Household Income",
+            "expression": "VAR g=IF(HASONEVALUE(DimIncomeGeo[income_geo]),SELECTEDVALUE(DimIncomeGeo[income_geo]),IF(NOT ISFILTERED(DimIncomeGeo),\"R013\"))\nVAR y=CALCULATE(MAX(FactAffordability[year]),KEEPFILTERS(DimYear[year]<=2024))\nRETURN IF(NOT ISBLANK(g),CALCULATE(SELECTEDVALUE(FactAffordability[median_gross_income]),KEEPFILTERS(DimIncomeGeo[income_geo]=g),DimYear[year]=y,KEEPFILTERS(DimYear[year]<=2024)))",
+            "formatString": "\"NZ$\"#,0.00;(\"NZ$\"#,0.00);\"NZ$\"0.00",
+            "description": "Median annual gross HOUSEHOLD income; nominal NZD, year ended June, latest eligible year through 2024."
+          },
+          {
+            "name": "Official Housing Cost Ratio",
+            "expression": "VAR g=IF(HASONEVALUE(DimIncomeGeo[income_geo]),SELECTEDVALUE(DimIncomeGeo[income_geo]),IF(NOT ISFILTERED(DimIncomeGeo),\"R013\")) VAR y=MAX(FactHousingCost[year]) RETURN IF(NOT ISBLANK(g),CALCULATE(SELECTEDVALUE(FactHousingCost[housing_cost_ratio]),KEEPFILTERS(DimIncomeGeo[income_geo]=g),DimYear[year]=y))",
+            "formatString": "0.0%",
+            "description": "Official average housing costs / average disposable income for all households; different population and denominator from the indicative benchmark."
+          },
+          {
+            "name": "Non-owner Burden 30 Percent",
+            "expression": "VAR y=MAX(FactBurden[year]) RETURN CALCULATE(SELECTEDVALUE(FactBurden[nonowner_ge30_share]),DimYear[year]=y)",
+            "formatString": "0.0%",
+            "description": "National non-owner households spending 30% or more of disposable income on housing; includes rent-free households. Not a regional measure."
+          },
+          {
+            "name": "2025 Context Ratio",
+            "expression": "VAR g=SELECTEDVALUE(DimIncomeGeo[income_geo],\"R013\") RETURN CALCULATE(SELECTEDVALUE(FactAffordability[indicative_ratio]),DimYear[year]=2025,KEEPFILTERS(DimIncomeGeo[income_geo]=g))",
+            "formatString": "0.00%",
+            "description": "2025 error-notice context only; never used for the headline comparison."
+          }
+        ]
+      },
+      {
+        "name": "RentMetric",
+        "columns": [
+          {
+            "name": "Metric",
+            "dataType": "string",
+            "type": "calculatedTableColumn",
+            "sourceColumn": "[Value1]",
+            "sortByColumn": "Order",
+            "relatedColumnDetails": {
+              "groupByColumns": [
+                {
+                  "groupingColumn": "Fields"
+                }
+              ]
+            }
+          },
+          {
+            "name": "Fields",
+            "dataType": "string",
+            "type": "calculatedTableColumn",
+            "sourceColumn": "[Value2]",
+            "isHidden": true,
+            "extendedProperties": [
+              {
+                "name": "ParameterMetadata",
+                "type": "json",
+                "value": {
+                  "version": 3,
+                  "kind": 2
+                }
+              }
+            ]
+          },
+          {
+            "name": "Order",
+            "dataType": "int64",
+            "type": "calculatedTableColumn",
+            "sourceColumn": "[Value3]",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "RentMetric",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "{(\"Geometric mean\", NAMEOF('_Measures'[Weekly Rent]), 0), (\"Median\", NAMEOF('_Measures'[Median Weekly Rent]), 1)}"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "3b41a6ba-cf6c-5636-817d-963a6d57abfa",
+        "fromTable": "FactRent",
+        "fromColumn": "month_key",
+        "toTable": "DimMonth",
+        "toColumn": "month_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "31aa75a3-82d3-5153-8640-dc736c32466c",
+        "fromTable": "FactTa",
+        "fromColumn": "month_key",
+        "toTable": "DimMonth",
+        "toColumn": "month_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "be28349c-c79a-5262-b498-edc472366a17",
+        "fromTable": "FactRealRent",
+        "fromColumn": "month_key",
+        "toTable": "DimMonth",
+        "toColumn": "month_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "47ae3855-7b41-52cd-841c-ebf382c997b0",
+        "fromTable": "FactDwelling",
+        "fromColumn": "month_key",
+        "toTable": "DimMonth",
+        "toColumn": "month_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "38cef531-76cc-5185-94cd-bd8ee8975b04",
+        "fromTable": "FactRent",
+        "fromColumn": "region_key",
+        "toTable": "DimRegion",
+        "toColumn": "region_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "b71d53e0-9f35-5936-94a1-6b95427889a1",
+        "fromTable": "FactRealRent",
+        "fromColumn": "region_key",
+        "toTable": "DimRegion",
+        "toColumn": "region_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "2bd64d5b-5d51-5446-ba8c-458717fbc0e0",
+        "fromTable": "FactRealRent",
+        "fromColumn": "quarter_key",
+        "toTable": "DimQuarter",
+        "toColumn": "quarter_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "5e9fe210-bdec-581e-82a4-f56479ea3810",
+        "fromTable": "FactTa",
+        "fromColumn": "ta_key",
+        "toTable": "DimTa",
+        "toColumn": "ta_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "2e03b37c-d5ae-597a-9a6e-12f5d82f9560",
+        "fromTable": "FactDwelling",
+        "fromColumn": "cell_key",
+        "toTable": "DimDwelling",
+        "toColumn": "cell_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "73843278-83e6-5531-86da-d4a4c60b88e5",
+        "fromTable": "FactIncome",
+        "fromColumn": "income_geo",
+        "toTable": "DimIncomeGeo",
+        "toColumn": "income_geo",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "731d63c1-3cc5-5b3c-a9d2-0aab25914281",
+        "fromTable": "FactAffordability",
+        "fromColumn": "income_geo",
+        "toTable": "DimIncomeGeo",
+        "toColumn": "income_geo",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "918a3d9b-9ec5-5500-b555-5ca2ee5112c0",
+        "fromTable": "FactHousingCost",
+        "fromColumn": "income_geo",
+        "toTable": "DimIncomeGeo",
+        "toColumn": "income_geo",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "48a3cddb-bfac-5901-976b-f737c4ff159e",
+        "fromTable": "FactIncome",
+        "fromColumn": "year",
+        "toTable": "DimYear",
+        "toColumn": "year",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "117a3f5b-1555-572d-a5d1-c8901d4ea65f",
+        "fromTable": "FactAffordability",
+        "fromColumn": "year",
+        "toTable": "DimYear",
+        "toColumn": "year",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "48e775ab-a697-5d08-936c-2e9657589fc5",
+        "fromTable": "FactHousingCost",
+        "fromColumn": "year",
+        "toTable": "DimYear",
+        "toColumn": "year",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "d16ee50b-02ba-5795-975f-e398505d0a8c",
+        "fromTable": "FactBurden",
+        "fromColumn": "year",
+        "toTable": "DimYear",
+        "toColumn": "year",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "expression": "\"C:/NZPortfolio/nz-rental-affordability/data/processed\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "DataBackend",
+        "kind": "m",
+        "expression": "\"CSV\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "SqlServer",
+        "kind": "m",
+        "expression": "\".\\SQLEXPRESS\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "SqlDatabase",
+        "kind": "m",
+        "expression": "\"NZRentalPortfolioP2\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "roles": [
+      {
+        "name": "RegionalRentAnalyst",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "DimRegion",
+            "filterExpression": "DimRegion[region_key] IN SELECTCOLUMNS(FILTER(SecurityUserRegion,LOWER(SecurityUserRegion[user_upn])=LOWER(USERPRINCIPALNAME())),\"Allowed\",SecurityUserRegion[region_key])"
+          },
+          {
+            "name": "SecurityUserRegion",
+            "filterExpression": "LOWER(SecurityUserRegion[user_upn])=LOWER(USERPRINCIPALNAME())"
+          },
+          {
+            "name": "FactTa",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "FactDwelling",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "FactIncome",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "FactAffordability",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "FactHousingCost",
+            "filterExpression": "FALSE()"
+          },
+          {
+            "name": "FactBurden",
+            "filterExpression": "FALSE()"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

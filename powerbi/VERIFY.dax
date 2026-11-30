@@ -1,0 +1,11 @@
+// Run one EVALUATE block at a time in Power BI Desktop DAX query view.
+// No View as role for the baseline checks.
+EVALUATE ROW("RentRows",COUNTROWS(FactRent),"Months",COUNTROWS(DimMonth),"AffordabilityRows",COUNTROWS(FactAffordability))
+
+EVALUATE CALCULATETABLE(ROW("Rent",[Weekly Rent],"Median",[Median Weekly Rent],"YoY",[Rent YoY],"Bonds",[Lodged Bonds],"RealYoY",[Real Rent YoY]),DimRegion[region_key]=2,DimMonth[month_key]=202609)
+
+EVALUATE CALCULATETABLE(ROW("Ratio",[Indicative Rent Income Ratio]),DimIncomeGeo[income_geo]="R002",DimYear[year]=2024)
+
+EVALUATE CALCULATETABLE(ROW("Rent",[Weekly Rent]),TREATAS({2,13},DimRegion[region_key]))
+
+EVALUATE CALCULATETABLE(ROW("Ratio",[Indicative Rent Income Ratio]),DimIncomeGeo[income_geo]="R005",DimYear[year]=2024)

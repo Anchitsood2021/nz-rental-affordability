@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "workbook": "Exported, reopened, all six sheet previews visually inspected; no clipping observed in reviewed ranges",
+  "study_pdf": "All 36 pages rendered with Poppler; all-page contact sheets inspected; readable layout, no observed clipping",
+  "brief_pdf": "One page, rendered at 120 dpi and visually inspected",
+  "figures": "Rental trend and regional map inspected; map is jurisdiction geometry including coastal waters",
+  "native_powerbi": "USER-VERIFIED - PENDING; no desktop control or fabricated native screenshots",
+  "final_changed_exercise": "L02 workbook preview and PDF page 28 re-rendered and inspected after decimal-cast correction"
+}

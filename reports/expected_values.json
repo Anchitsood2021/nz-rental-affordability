@@ -1,0 +1,73 @@
+{
+  "period": "September 2026",
+  "period_key": 202609,
+  "national": {
+    "month_key": 202609.0,
+    "lodged_bonds": 12828.0,
+    "active_bonds": 523812.0,
+    "closed_bonds": 12504.0,
+    "median_rent": 599.0,
+    "geometric_rent": 571.0,
+    "upper_quartile": 700.0,
+    "lower_quartile": 495.0,
+    "log_std_dev": 0.38,
+    "prior_year_rent": 558.0,
+    "rent_yoy": 0.023297491039426577
+  },
+  "auckland": {
+    "month_key": 202609.0,
+    "lodged_bonds": 4653.0,
+    "active_bonds": 172140.0,
+    "closed_bonds": 4176.0,
+    "median_rent": 640.0,
+    "geometric_rent": 619.0,
+    "upper_quartile": 750.0,
+    "lower_quartile": 530.0,
+    "log_std_dev": 0.4,
+    "prior_year_rent": 621.0,
+    "rent_yoy": -0.0032206119162641045
+  },
+  "canterbury": {
+    "month_key": 202609.0,
+    "lodged_bonds": 1425.0,
+    "active_bonds": 55260.0,
+    "closed_bonds": 1287.0,
+    "median_rent": 560.0,
+    "geometric_rent": 536.0,
+    "upper_quartile": 645.0,
+    "lower_quartile": 485.0,
+    "log_std_dev": 0.32,
+    "prior_year_rent": 516.0,
+    "rent_yoy": 0.03875968992248069
+  },
+  "auckland_premium_canterbury": 0.1548507462686568,
+  "auckland_real_yoy": -0.03892396719119329,
+  "nz_real_yoy": -0.01335570856651791,
+  "nz_affordability_2024": 0.2845136785422376,
+  "auckland_affordability_2024": 0.2700155452643916,
+  "nonowner_ge30_share_2024": 0.46299999999999997,
+  "comparison": {
+    "method": "Mean monthly difference in log growth, OLS intercept with HAC covariance",
+    "n": 92,
+    "hac_lags": 12,
+    "annualised_relative_growth": -0.025554783961554185,
+    "lower_95": -0.057280540569184434,
+    "upper_95": 0.007238653621850447,
+    "p_value": 0.12530621318448623,
+    "monthly_log_difference": -0.0021572482602327733,
+    "lag1_autocorrelation": -0.043455366543599286,
+    "interpretation": "Relative growth association in published new-tenancy aggregates; not a causal effect or household forecast."
+  },
+  "sensitivity_hac6": {
+    "method": "Mean monthly difference in log growth, OLS intercept with HAC covariance",
+    "n": 92,
+    "hac_lags": 6,
+    "annualised_relative_growth": -0.025554783961554185,
+    "lower_95": -0.07893957668173168,
+    "upper_95": 0.03092419891338966,
+    "p_value": 0.3678449559605508,
+    "monthly_log_difference": -0.0021572482602327733,
+    "lag1_autocorrelation": -0.043455366543599286,
+    "interpretation": "Relative growth association in published new-tenancy aggregates; not a causal effect or household forecast."
+  }
+}

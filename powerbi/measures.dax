@@ -1,0 +1,77 @@
+// Published geometric-mean new-tenancy rent at latest selected month. No geography filter defaults to NZ; multiple selected regions return blank.
+Weekly Rent =
+VAR r = IF(HASONEVALUE(DimRegion[region_key]), SELECTEDVALUE(DimRegion[region_key]), IF(NOT ISFILTERED(DimRegion), 0, BLANK()))
+VAR m = MAX(FactRent[month_key])
+RETURN IF(NOT ISBLANK(r), CALCULATE(SELECTEDVALUE(FactRent[geometric_rent]), KEEPFILTERS(DimRegion[region_key] = r), DimMonth[month_key] = m))
+
+// Published median for one location and latest selected month; never summed or pooled.
+Median Weekly Rent =
+VAR r = IF(HASONEVALUE(DimRegion[region_key]), SELECTEDVALUE(DimRegion[region_key]), IF(NOT ISFILTERED(DimRegion), 0, BLANK()))
+VAR m = MAX(FactRent[month_key])
+RETURN IF(NOT ISBLANK(r), CALCULATE(SELECTEDVALUE(FactRent[median_rent]), KEEPFILTERS(DimRegion[region_key] = r), DimMonth[month_key] = m))
+
+// Same calendar month versus previous year, geometric mean. First analysis year is blank.
+Rent YoY =
+VAR r = IF(HASONEVALUE(DimRegion[region_key]), SELECTEDVALUE(DimRegion[region_key]), IF(NOT ISFILTERED(DimRegion), 0, BLANK()))
+VAR m = MAX(FactRent[month_key])
+RETURN IF(NOT ISBLANK(r), CALCULATE(SELECTEDVALUE(FactRent[rent_yoy]), KEEPFILTERS(DimRegion[region_key] = r), DimMonth[month_key] = m))
+
+// Published base-three-rounded new bonds for the latest selected month and one geography.
+Lodged Bonds =
+VAR r = IF(HASONEVALUE(DimRegion[region_key]), SELECTEDVALUE(DimRegion[region_key]), IF(NOT ISFILTERED(DimRegion), 0, BLANK()))
+VAR m = MAX(FactRent[month_key])
+RETURN IF(NOT ISBLANK(r), CALCULATE(SELECTEDVALUE(FactRent[lodged_bonds]), KEEPFILTERS(DimRegion[region_key] = r), DimMonth[month_key] = m))
+
+// Published stock at latest selected month; do not sum monthly stocks.
+Active Bonds =
+VAR r = IF(HASONEVALUE(DimRegion[region_key]), SELECTEDVALUE(DimRegion[region_key]), IF(NOT ISFILTERED(DimRegion), 0, BLANK()))
+VAR m = MAX(FactRent[month_key])
+RETURN IF(NOT ISBLANK(r), CALCULATE(SELECTEDVALUE(FactRent[active_bonds]), KEEPFILTERS(DimRegion[region_key] = r), DimMonth[month_key] = m))
+
+// Quarter-end published rent in September 2026 NZD using national all-groups CPI.
+Real Weekly Rent =
+VAR r = IF(HASONEVALUE(DimRegion[region_key]), SELECTEDVALUE(DimRegion[region_key]), IF(NOT ISFILTERED(DimRegion), 0, BLANK()))
+VAR m = MAX(FactRealRent[month_key])
+RETURN IF(NOT ISBLANK(r), CALCULATE(SELECTEDVALUE(FactRealRent[real_rent_sep2026]), KEEPFILTERS(DimRegion[region_key] = r), DimMonth[month_key] = m))
+
+// Quarter-end nominal rent growth divided by CPI growth, minus one.
+Real Rent YoY =
+VAR r = IF(HASONEVALUE(DimRegion[region_key]), SELECTEDVALUE(DimRegion[region_key]), IF(NOT ISFILTERED(DimRegion), 0, BLANK()))
+VAR m = MAX(FactRealRent[month_key])
+RETURN IF(NOT ISBLANK(r), CALCULATE(SELECTEDVALUE(FactRealRent[real_rent_yoy]), KEEPFILTERS(DimRegion[region_key] = r), DimMonth[month_key] = m))
+
+// Numeric year.month label; the report titles also identify the November 2026 source vintage.
+Data Period =
+FORMAT(MAX(FactRent[month_key]) / 100, "0.00")
+
+// One territorial authority at latest selected month. TA boundaries are not mapped to regions.
+TA Weekly Rent =
+VAR m = MAX(FactTa[month_key]) RETURN IF(HASONEVALUE(DimTa[ta_key]), CALCULATE(SELECTEDVALUE(FactTa[geometric_rent]), DimMonth[month_key]=m))
+
+// One published NATIONAL dwelling/bedroom cell at latest quarter end. ALL margins are distinct cells.
+Dwelling Weekly Rent =
+VAR m=MAX(FactDwelling[month_key]) RETURN IF(HASONEVALUE(DimDwelling[cell_key]), CALCULATE(SELECTEDVALUE(FactDwelling[geometric_rent]),DimMonth[month_key]=m))
+
+// 52 times June rent divided by median annual gross household income. Main result excludes 2025 and leaves grouped geographies unmatched.
+Indicative Rent Income Ratio =
+VAR g=IF(HASONEVALUE(DimIncomeGeo[income_geo]),SELECTEDVALUE(DimIncomeGeo[income_geo]),IF(NOT ISFILTERED(DimIncomeGeo),"R013"))
+VAR y=CALCULATE(MAX(FactAffordability[year]),KEEPFILTERS(DimYear[year]<=2024))
+RETURN IF(NOT ISBLANK(g),CALCULATE(SELECTEDVALUE(FactAffordability[indicative_ratio]),KEEPFILTERS(DimIncomeGeo[income_geo]=g),DimYear[year]=y,KEEPFILTERS(DimYear[year]<=2024)))
+
+// Median annual gross HOUSEHOLD income; nominal NZD, year ended June, latest eligible year through 2024.
+Median Household Income =
+VAR g=IF(HASONEVALUE(DimIncomeGeo[income_geo]),SELECTEDVALUE(DimIncomeGeo[income_geo]),IF(NOT ISFILTERED(DimIncomeGeo),"R013"))
+VAR y=CALCULATE(MAX(FactAffordability[year]),KEEPFILTERS(DimYear[year]<=2024))
+RETURN IF(NOT ISBLANK(g),CALCULATE(SELECTEDVALUE(FactAffordability[median_gross_income]),KEEPFILTERS(DimIncomeGeo[income_geo]=g),DimYear[year]=y,KEEPFILTERS(DimYear[year]<=2024)))
+
+// Official average housing costs / average disposable income for all households; different population and denominator from the indicative benchmark.
+Official Housing Cost Ratio =
+VAR g=IF(HASONEVALUE(DimIncomeGeo[income_geo]),SELECTEDVALUE(DimIncomeGeo[income_geo]),IF(NOT ISFILTERED(DimIncomeGeo),"R013")) VAR y=MAX(FactHousingCost[year]) RETURN IF(NOT ISBLANK(g),CALCULATE(SELECTEDVALUE(FactHousingCost[housing_cost_ratio]),KEEPFILTERS(DimIncomeGeo[income_geo]=g),DimYear[year]=y))
+
+// National non-owner households spending 30% or more of disposable income on housing; includes rent-free households. Not a regional measure.
+Non-owner Burden 30 Percent =
+VAR y=MAX(FactBurden[year]) RETURN CALCULATE(SELECTEDVALUE(FactBurden[nonowner_ge30_share]),DimYear[year]=y)
+
+// 2025 error-notice context only; never used for the headline comparison.
+2025 Context Ratio =
+VAR g=SELECTEDVALUE(DimIncomeGeo[income_geo],"R013") RETURN CALCULATE(SELECTEDVALUE(FactAffordability[indicative_ratio]),DimYear[year]=2025,KEEPFILTERS(DimIncomeGeo[income_geo]=g))

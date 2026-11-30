@@ -1,0 +1,59 @@
+cell_key,dwelling_type,bedrooms
+ALL | 0,ALL,0
+ALL | 1,ALL,1
+ALL | 15,ALL,15
+ALL | 2,ALL,2
+ALL | 3,ALL,3
+ALL | 4,ALL,4
+ALL | 5,ALL,5
+ALL | 5+,ALL,5+
+ALL | 6,ALL,6
+ALL | 7,ALL,7
+ALL | 9,ALL,9
+ALL | ALL,ALL,ALL
+ALL | NA,ALL,NA
+Apartment | 0,Apartment,0
+Apartment | 1,Apartment,1
+Apartment | 2,Apartment,2
+Apartment | 3,Apartment,3
+Apartment | 4,Apartment,4
+Apartment | 5,Apartment,5
+Apartment | 5+,Apartment,5+
+Apartment | ALL,Apartment,ALL
+Apartment | NA,Apartment,NA
+Boarding House | 1,Boarding House,1
+Boarding House | 2,Boarding House,2
+Boarding House | 3,Boarding House,3
+Boarding House | 4,Boarding House,4
+Boarding House | 5+,Boarding House,5+
+Boarding House | ALL,Boarding House,ALL
+Boarding House | NA,Boarding House,NA
+Flat | 0,Flat,0
+Flat | 1,Flat,1
+Flat | 2,Flat,2
+Flat | 3,Flat,3
+Flat | 4,Flat,4
+Flat | 5,Flat,5
+Flat | 5+,Flat,5+
+Flat | 6,Flat,6
+Flat | ALL,Flat,ALL
+Flat | NA,Flat,NA
+House | 1,House,1
+House | 15,House,15
+House | 2,House,2
+House | 3,House,3
+House | 4,House,4
+House | 5,House,5
+House | 5+,House,5+
+House | 6,House,6
+House | 7,House,7
+House | 9,House,9
+House | ALL,House,ALL
+House | NA,House,NA
+Room | 1,Room,1
+Room | 2,Room,2
+Room | 3,Room,3
+Room | 4,Room,4
+Room | 5+,Room,5+
+Room | ALL,Room,ALL
+Room | NA,Room,NA

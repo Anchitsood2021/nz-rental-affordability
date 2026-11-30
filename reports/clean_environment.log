@@ -1,0 +1,91 @@
+2026-11-30 15:45:30,280 INFO Checking pinned source hashes
+2026-11-30 15:45:31,687 INFO Built 16 typed tables; reconciling DuckDB
+2026-11-30 15:45:32,376 INFO Computing statistics and figures
+2026-11-30 15:45:47,402 INFO Complete: 16 tables; 17.1 seconds
+.................................................                        [100%]
+============================== warnings summary ===============================
+..\venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64
+  C:/NZPortfolio/nz-rental-affordability\tmp\clean-check-3pbvqj7b\venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+..\venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+..\venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85
+  C:/NZPortfolio/nz-rental-affordability\tmp\clean-check-3pbvqj7b\venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+..\venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+..\venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89
+  C:/NZPortfolio/nz-rental-affordability\tmp\clean-check-3pbvqj7b\venv\Lib\site-packages\matplotlib\_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+..\venv\Lib\site-packages\matplotlib\_mathtext.py:45
+  C:/NZPortfolio/nz-rental-affordability\tmp\clean-check-3pbvqj7b\venv\Lib\site-packages\matplotlib\_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:/NZPortfolio/nz-rental-affordability\tmp\clean-check-3pbvqj7b\final-project-tj6vxlnm\reports\final_clean_pytest.xml -
+49 passed, 14 warnings in 3.66s
+All checks passed!
+No broken requirements found.
+2026-11-30 15:45:56,892 INFO Checking pinned source hashes
+2026-11-30 15:46:01,030 INFO Built 16 typed tables; reconciling DuckDB
+2026-11-30 15:46:01,598 INFO Computing statistics and figures
+2026-11-30 15:46:05,197 INFO Complete: 16 tables; 8.3 seconds
+{
+  "status": "PASS",
+  "workbook_cells_compared": 988,
+  "sheets": {
+    "How_To_Use": 8,
+    "Questions": 66,
+    "Live_Coding": 12,
+    "Case_Scenarios": 6,
+    "STAR_Stories": 3,
+    "Sources": 10
+  },
+  "pdf_pages": 36,
+  "brief_pages": 1,
+  "pdf_all_question_answers_and_exercises": "PASS",
+  "executed_exercises": {
+    "L01": [
+      [
+        619,
+        640,
+        4653
+      ]
+    ],
+    "L02": [
+      [
+        -0.0032206119162641045
+      ]
+    ],
+    "L03": [
+      [
+        "R005"
+      ],
+      [
+        "R009"
+      ]
+    ],
+    "L04": [
+      [
+        0
+      ]
+    ],
+    "L05": "[nan, nan, 1200.0, 0.0]",
+    "L06": "27.0",
+    "L07": "-3.89",
+    "L08": "92 -2.56 0.125"
+  },
+  "dax_exercises": "USER-VERIFIED - PENDING",
+  "native_sql_exercises": "PASS - all four T-SQL study solutions executed natively",
+  "notebook_clean_scope": "PASS",
+  "repeatability": "PASS - 16 processed CSV hashes unchanged after full rerun"
+}

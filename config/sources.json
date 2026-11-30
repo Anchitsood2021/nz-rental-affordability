@@ -1,0 +1,86 @@
+[
+  {
+    "name": "cpi",
+    "file": "cpi.csv",
+    "download_url": "https://www.stats.govt.nz/assets/Uploads/Consumers-price-index/Consumers-price-index-September-2026-quarter/Download-data/consumers-price-index-september-2026-quarter-index-numbers.csv",
+    "release_url": "https://www.stats.govt.nz/information-releases/consumers-price-index-september-2026-quarter/",
+    "bytes": 2936812,
+    "sha256": "89d272e1139e66f0626e6016806aaa76b10359330a36d2ac409b9954a7c1c5cf",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://www.stats.govt.nz/about-us/copyright/",
+    "attribution": "Stats NZ",
+    "retrieved_date_nz": "30/11/2026"
+  },
+  {
+    "name": "income",
+    "file": "income.zip",
+    "download_url": "https://www.stats.govt.nz/assets/Uploads/Household-income-and-housing-cost-statistics/Household-income-and-housing-cost-statistics-Year-ended-June-2025/Download-data/household-income-and-housing-cost-statistics-year-ended-june-2025-corrected.ZIP",
+    "release_url": "https://www.stats.govt.nz/information-releases/household-income-and-housing-cost-statistics-year-ended-june-2025/",
+    "bytes": 83040,
+    "sha256": "ad702314285caaa7c0e6680d0bc86a6292a10d2ff9533e9d065a92e112815a41",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://www.stats.govt.nz/about-us/copyright/",
+    "attribution": "Stats NZ",
+    "retrieved_date_nz": "30/11/2026"
+  },
+  {
+    "name": "rent_region",
+    "file": "rent_region.csv",
+    "download_url": "https://www.tenancy.govt.nz/assets/Uploads/Tenancy/Rental-bond-data/detailed-monthly-region-tenancy-november-2026.csv?m=37aa6d565f752103e084f0aa5fcfdd12d43d5cc0",
+    "bytes": 638043,
+    "sha256": "461e2172f07e34b5bf860be4bd47c7208b074a5300e9474858e898d84db2320a",
+    "release_url": "https://www.tenancy.govt.nz/about-tenancy-services/data-and-statistics/rental-bond-data/",
+    "licence": "CC BY 3.0 NZ",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0/nz/",
+    "attribution": "Ministry of Business, Innovation and Employment",
+    "retrieved_date_nz": "30/11/2026"
+  },
+  {
+    "name": "rent_ta",
+    "file": "rent_ta.csv",
+    "download_url": "https://www.tenancy.govt.nz/assets/Uploads/Tenancy/Rental-bond-data/detailed-monthly-tla-tenancy-november-2026.csv?m=b5db18eecf28e4ad8201e5a54005c172a6ca1c9f",
+    "bytes": 2366369,
+    "sha256": "4c094e568b4ac55bce838cbff3078d2d06c7cd8bc396defe2eba246b2e7ee81a",
+    "release_url": "https://www.tenancy.govt.nz/about-tenancy-services/data-and-statistics/rental-bond-data/",
+    "licence": "CC BY 3.0 NZ",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0/nz/",
+    "attribution": "Ministry of Business, Innovation and Employment",
+    "retrieved_date_nz": "30/11/2026"
+  },
+  {
+    "name": "rent_detail",
+    "file": "rent_detail.csv",
+    "download_url": "https://www.tenancy.govt.nz/assets/Uploads/Tenancy/Rental-bond-data/detailed-quarterly-tenancy-q1-2020q3-november-2026.csv?m=4f3640efeb5e0f8924dafa8604038ff73268f643",
+    "bytes": 12792479,
+    "sha256": "5ccb0ec5f632e980c11942c36889889e4ae0213fe8fe0a8b7c6ed75e18cd32f7",
+    "release_url": "https://www.tenancy.govt.nz/about-tenancy-services/data-and-statistics/rental-bond-data/",
+    "licence": "CC BY 3.0 NZ",
+    "licence_url": "https://creativecommons.org/licenses/by/3.0/nz/",
+    "attribution": "Ministry of Business, Innovation and Employment",
+    "retrieved_date_nz": "30/11/2026"
+  },
+  {
+    "name": "regions",
+    "file": "regions.geojson",
+    "download_url": "https://services2.arcgis.com/vKb0s8tBIA3bdocZ/ArcGIS/rest/services/Regional_Council_2023/FeatureServer/0/query?where=1%3D1&outFields=%2A&outSR=4326&f=geojson&returnGeometry=true&maxAllowableOffset=0.005",
+    "bytes": 77458,
+    "sha256": "ebb6a979a3d7adf1cf09e5df60cc688eadf6a18358b69d2819d39bbd139996b1",
+    "release_url": "https://datafinder.stats.govt.nz/layer/111182-regional-council-2023-generalised/",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Stats NZ",
+    "retrieved_date_nz": "30/11/2026"
+  },
+  {
+    "name": "income_rebase",
+    "file": "income_rebase.zip",
+    "download_url": "https://www.stats.govt.nz/assets/Methods/Household-Economic-Survey-population-rebase-Year-ended-June-2019-to-2024/Download-data/household-income-and-housing-cost-statistics-population-rebase-years-ended-june-2019-2024.zip",
+    "release_url": "https://www.stats.govt.nz/methods/household-economic-survey-population-rebase-year-ended-june-2019-to-2024/",
+    "licence": "CC BY 4.0",
+    "licence_url": "https://www.stats.govt.nz/about-us/copyright/",
+    "attribution": "Stats NZ",
+    "retrieved_date_nz": "30/11/2026",
+    "bytes": 81732,
+    "sha256": "02ff39be331da076ecbe0d875a7d5d4cbe200ad8e2ad0d3c5b05f0b8bd4d4a01"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "data/processed/dim_dwelling.csv": "e6fe0488032abf532afedbc08979740db706785577da38bad0d1432d98daf137",
+  "data/processed/dim_income_geo.csv": "6f830aa74d4cedfb3dded0ca7998725a6c9759b973ddbe3606ea3a7bb21a3123",
+  "data/processed/dim_month.csv": "d0cc3ba6d899f72402ce9d7275784066c749b834e32a580d40070e26377abff6",
+  "data/processed/dim_quarter.csv": "3f10df43206dc57790cbd4d793c98537add423572577b7d76bdbaf5cea1c4a2c",
+  "data/processed/dim_region.csv": "3d1b350e57db8fd25cf6d8448673baec093d5f2db006c0cccd5ee07a5dcbd232",
+  "data/processed/dim_ta.csv": "1b155f4998427e33b832bea68eeb083f535360ad3ff6b534a1252264a8c9f605",
+  "data/processed/dim_year.csv": "039171d5cf5bbbd9d9af365a04b2388f6ba8a5bc195006505ad896c52225a806",
+  "data/processed/fact_affordability.csv": "198bc017796c6541dbbf9320eb3f71bea3da7aa22df933b39528183247cb8acf",
+  "data/processed/fact_burden.csv": "8a1af8d54fd48cccb0febf8d02e76b1d4d80534eac6f165a5781e8055de6fb02",
+  "data/processed/fact_dwelling.csv": "c8fe5c31f80e7677ede75e103fb7b35c97179767714b2a04bc94a91f5a9b8b85",
+  "data/processed/fact_housing_cost.csv": "e7c3b945d9c3ae468aadcd2807095e5f5ce0ab58ef6ffa0c9e5e16ca8ba72d41",
+  "data/processed/fact_income.csv": "065005dfc231f5a7ad71351564be253ddbb74ac6e63cd0b185158d8c87414659",
+  "data/processed/fact_real_rent.csv": "ec82329b5744895642a52311c7129ab6bca18da94e9d5eed6303330931f5e625",
+  "data/processed/fact_rent.csv": "d392c33d93030757f37039d30fa73bef02936c7bc9341abbcef34153fbb2665a",
+  "data/processed/fact_ta.csv": "1f2ce51f28136ac345a6d145b6dccb017999754cd7f2953179199cb1a66974b4",
+  "data/processed/security_user_region.csv": "0784f0216be39d319a274f49a3298df1e2df7e663a8064664c85ecf734bc15ee"
+}

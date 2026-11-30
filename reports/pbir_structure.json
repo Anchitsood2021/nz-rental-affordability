@@ -1,0 +1,28 @@
+{
+  "definition_version": "2.0.0",
+  "wrapper_version": "4.0",
+  "pages": [
+    "Overview",
+    "Auckland",
+    "Affordability",
+    "Dwellings",
+    "RegionDetail",
+    "RentTooltip"
+  ],
+  "visible_pages": [
+    "Overview",
+    "Auckland",
+    "Affordability",
+    "Dwellings"
+  ],
+  "visuals_by_page": {
+    "Overview": 10,
+    "Auckland": 10,
+    "Affordability": 6,
+    "Dwellings": 3,
+    "RegionDetail": 10,
+    "RentTooltip": 2
+  },
+  "visual_count": 41,
+  "native_desktop_status": "USER-VERIFIED - pending user execution"
+}

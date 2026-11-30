@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "database": "NZRentalPortfolioP2",
+  "server": ".\\SQLEXPRESS",
+  "native_rent_rows_compared": 1581,
+  "foreign_keys": 16,
+  "primary_keys": 16,
+  "affordability_rows_compared": 31,
+  "real_rent_rows_compared": 527,
+  "driver": "ODBC Driver 17 for SQL Server",
+  "affordability_scope": "All years, including explicitly flagged 2025 context; sql/04_validation.sql"
+}

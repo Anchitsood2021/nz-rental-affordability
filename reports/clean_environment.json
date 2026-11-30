@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "platform": "win32",
+  "python": "3.12.14",
+  "dependency_install": "Fresh venv, offline pinned wheels",
+  "input_cache": "Raw and processed data absent before run; restored from snapshot",
+  "processed_hashes_matched": 16,
+  "pipeline_tests_lint_pipcheck_delivery": "PASS",
+  "elapsed_seconds": 350.13,
+  "evidence_log": "tmp/clean-check-3pbvqj7b/commands.log",
+  "native_sql_in_clean_environment": "Not run; independently checked in the dedicated host database",
+  "final_source_rechecked": "PASS",
+  "final_check_elapsed_seconds": 36.61,
+  "final_evidence_log": "tmp/clean-check-3pbvqj7b/final_commands.log"
+}

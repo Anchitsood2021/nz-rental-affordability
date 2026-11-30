@@ -1,0 +1,23 @@
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+*.egg-info/
+.env
+logs/
+tmp/
+data/raw/
+data/*.duckdb*
+**/.pbi/
+**/localSettings.json
+outputs/project2/*.zip
+outputs/project2/*.sha256
+outputs/project2/*.inspect.ndjson
+
+# Local verification files and credential material
+.env.*
+!.env.example
+*.pem
+*.key

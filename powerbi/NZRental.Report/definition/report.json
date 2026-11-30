@@ -1,0 +1,29 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/1.0.0/schema.json",
+  "layoutOptimization": "None",
+  "themeCollection": {
+    "customTheme": {
+      "name": "HarbourHousing",
+      "reportVersionAtImport": "4.0",
+      "type": "RegisteredResources"
+    }
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "HarbourHousing",
+          "path": "HarbourHousing.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "nz_regions_2023",
+          "path": "nz_regions_2023.topojson",
+          "type": "ShapeMap"
+        }
+      ]
+    }
+  ]
+}
